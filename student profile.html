@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Profile Card</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --accent: #b08968;
+      --accent2: #7f5539;
+      --text: #1f1f1f;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Sans', sans-serif;
+      padding: 2rem;
+      background-image: radial-gradient(ellipse at 20% 50%, #ffffff 0%, transparent 60%),
+                        radial-gradient(ellipse at 80% 20%, #eef2ff 0%, transparent 50%);
+    }
+
+    .wrapper {
+      display: flex;
+      gap: 2.5rem;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+      max-width: 900px;
+    }
+
+    .form-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      width: 380px;
+      flex-shrink: 0;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+    }
+
+    .form-card h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--accent);
+      font-size: 1.6rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .form-card p {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 2rem;
+      font-weight: 300;
+    }
+
+    .field { margin-bottom: 1.4rem; }
+
+    label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    input, select {
+      width: 100%;
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(176,137,104,0.15);
+    }
+
+    select option { background: #fff; }
+
+    .btn {
+      width: 100%;
+      padding: 0.9rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      letter-spacing: 0.05em;
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-top: 0.5rem;
+    }
+
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+    .btn:active { transform: translateY(0); }
+
+    .profile-display {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      width: 340px;
+      flex-shrink: 0;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+      display: none;
+      animation: fadeSlide 0.4s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .profile-display.show { display: block; }
+
+    .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: #fff;
+      margin-bottom: 1.2rem;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      background: rgba(127,85,57,0.1);
+      padding: 0.25rem 0.7rem;
+      border-radius: 20px;
+      border: 1px solid rgba(127,85,57,0.2);
+      margin-bottom: 1rem;
+    }
+
+    .name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 1.2rem 0;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.8rem;
+    }
+
+    .info-row .key {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .info-row .val {
+      font-size: 0.9rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrapper">
+    <div class="form-card">
+      <h2>Student Profile</h2>
+      <p>Enter details to generate your profile card</p>
+
+      <div class="field">
+        <label>Full Name</label>
+        <input type="text" id="name" placeholder="e.g. Mutaiba Ali" />
+      </div>
+
+      <div class="field">
+        <label>Roll Number</label>
+        <input type="text" id="roll" placeholder="e.g. BSE-23F-158" />
+      </div>
+
+      <div class="field">
+        <label>Department</label>
+        <select id="dept">
+          <option value="">— Select Department —</option>
+          <option>Computer Science</option>
+          <option>Electrical Engineering</option>
+          <option>Mechanical Engineering</option>
+          <option>Business Administration</option>
+          <option>Mathematics</option>
+          <option>Physics</option>
+        </select>
+      </div>
+
+      <button class="btn" onclick="generateCard()">Generate Profile Card</button>
+    </div>
+
+    <div class="profile-display" id="card">
+      <div class="avatar" id="avatar">?</div>
+      <div class="tag">Student</div>
+      <div class="name" id="display-name">—</div>
+      <div class="divider"></div>
+
+      <div class="info-row">
+        <span class="key">Roll No.</span>
+        <span class="val" id="display-roll">—</span>
+      </div>
+
+      <div class="info-row">
+        <span class="key">Department</span>
+        <span class="val" id="display-dept">—</span>
+      </div>
+
+      <div class="info-row">
+        <span class="key">Status</span>
+        <span class="val" style="color:#2e7d32">Active</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function generateCard() {
+      const name = document.getElementById('name').value.trim();
+      const roll = document.getElementById('roll').value.trim();
+      const dept = document.getElementById('dept').value;
+
+      if (!name || !roll || !dept) {
+        alert('Please fill in all fields.');
+        return;
+      }
+
+      const initials = name.split(' ').map(w => w[0].toUpperCase()).join('').slice(0,2);
+      document.getElementById('avatar').textContent = initials;
+      document.getElementById('display-name').textContent = name;
+      document.getElementById('display-roll').textContent = roll;
+      document.getElementById('display-dept').textContent = dept;
+
+      const card = document.getElementById('card');
+      card.classList.remove('show');
+      void card.offsetWidth;
+      card.classList.add('show');
+    }
+  </script>
+</body>
+</html>
